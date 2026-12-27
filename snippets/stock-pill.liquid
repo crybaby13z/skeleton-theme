@@ -1,32 +1,40 @@
 {% doc %}
-  Shows a real stock state as an icon plus words. Never used to invent urgency.
+  Stock state as an icon plus words, read from real Shopify inventory. "Low stock"
+  only appears when Shopify tracks the item, overselling is off, and five or fewer
+  are left. Without a variant, a product with several variants never shows "Low stock",
+  because one low size would misdescribe the rest.
 
-  @param {string} [status] - 'in' (default), 'low', 'out' or 'pre'.
-  @param {string} [label] - Wording that overrides the default for the status.
+  @param {product} product - The product. @required
+  @param {variant} [variant] - Selected variant; when set, the state describes that variant only.
+  @param {string} [class] - Classes for the wrapper.
 
   @example
-  {% render 'stock-pill', status: 'low', label: 'Only 3 left' %}
+  {% render 'stock-pill', product: product %}
+  {% render 'stock-pill', product: product, variant: current_variant, class: 'mt-3' %}
 {% enddoc %}
 
 {%- liquid
-  assign status = status | default: 'in'
-  case status
-    when 'low'
-      assign icon = 'alert'
-      assign default_label = 'stock.low' | t
-    when 'out'
-      assign icon = 'close'
-      assign default_label = 'stock.out' | t
-    when 'pre'
-      assign icon = 'leaf'
-      assign default_label = 'stock.pre' | t
-    else
-      assign icon = 'check'
-      assign default_label = 'stock.in' | t
-  endcase
+  assign stock_available = product.available
+  assign stock_variant = nil
+  if variant != blank
+    assign stock_available = variant.available
+    assign stock_variant = variant
+  elsif product.variants.size == 1
+    assign stock_variant = product.variants.first
+  endif
+
+  assign stock_low = false
+  if stock_available and stock_variant != blank and stock_variant.inventory_management == 'shopify' and stock_variant.inventory_policy == 'deny'
+    if stock_variant.inventory_quantity > 0 and stock_variant.inventory_quantity <= 5
+      assign stock_low = true
+    endif
+  endif
 -%}
 
-<span class="wca-stock wca-stock--{{ status }}">
-  {%- render 'icon', name: icon, size: 16, stroke: 2 -%}
-  {{- label | default: default_label -}}
-</span>
+{%- if stock_available == false -%}
+  <span class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium leading-[1.125rem] text-critical{% if class != blank %} {{ class }}{% endif %}"><span class="inline-flex size-4 shrink-0" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{{ 'product.sold_out' | t }}</span>
+{%- elsif stock_low -%}
+  <span class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium leading-[1.125rem] text-warning{% if class != blank %} {{ class }}{% endif %}"><span class="inline-flex size-4 shrink-0" aria-hidden="true">{{- 'icon-alert.svg' | inline_asset_content -}}</span>{{ 'product.low_stock' | t }}</span>
+{%- else -%}
+  <span class="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium leading-[1.125rem] text-success{% if class != blank %} {{ class }}{% endif %}"><span class="inline-flex size-4 shrink-0" aria-hidden="true">{{- 'icon-check.svg' | inline_asset_content -}}</span>{{ 'product.in_stock' | t }}</span>
+{%- endif -%}

@@ -1,0 +1,60 @@
+{% doc %}
+  Spotlight card for one merchant-picked product. Renders the product's photo,
+  title, price and a link from the product picker; the caller's body (audience
+  label and note as text blocks) renders above the product details.
+  Renders nothing when no product is picked.
+
+  @param {string} [class] - Additional classes on the article.
+  @param {string} [attributes] - Additional HTML attributes on the article.
+
+  @category commerce
+  @renders article
+
+  @example
+  {% block 'product-pick', product: all_products['tetra-tetramin-flakes'] %}
+    {% block 'text', variant: 'sm', tag: 'p' %}{{ 'home.start.community_label' | t }}{% endblock %}
+  {% endblock %}
+{% enddoc %}
+
+{%- liquid
+  assign pick = product
+  assign pick_variant = pick.selected_or_first_available_variant
+-%}
+
+{%- if pick != blank -%}
+  <article class="group/pick flex h-full flex-col gap-6 rounded-lg border border-border bg-surface-raised p-6 sm:flex-row sm:items-stretch md:p-8{% if class != blank %} {{ class }}{% endif %}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+    <a href="{{ pick.url | escape }}" class="block w-full shrink-0 self-start overflow-hidden rounded-arch bg-surface sm:w-44 motion-safe:transition-transform motion-safe:duration-350 group-hover/pick:-translate-y-1" tabindex="-1" aria-hidden="true">
+      {%- if pick.featured_image != blank -%}
+        {{ pick.featured_image | image_url: width: 600 | image_tag: class: 'aspect-4/5 h-full w-full object-contain p-4', loading: 'lazy', sizes: '(min-width: 640px) 176px, 90vw', widths: '300,450,600', alt: '' }}
+      {%- else -%}
+        <span class="placeholder-texture block aspect-4/5 h-full w-full"></span>
+      {%- endif -%}
+    </a>
+    <div class="flex min-w-0 flex-1 flex-col gap-3">
+      {{ content }}
+      <h3 class="m-0 font-heading text-heading-md">
+        <a href="{{ pick.url | escape }}" class="no-underline hover:text-accent">{{ pick.title | escape }}</a>
+      </h3>
+      <p class="m-0 font-mono text-[1.0625rem] font-medium">
+        {%- if pick.price_varies -%}{{ pick.price_min | money }} – {{ pick.price_max | money }}{%- else -%}{{ pick_variant.price | money }}{%- endif -%}
+      </p>
+      {%- render 'stock-pill', product: pick -%}
+      <a href="{{ pick.url | escape }}" class="button-secondary rounded-button mt-auto inline-flex items-center self-start no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+        {{- 'home.start.view_product' | t -}}<span class="sr-only">: {{ pick.title | escape }}</span>
+      </a>
+    </div>
+  </article>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_pick",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:blocks.product_pick_settings.product"
+    }
+  ]
+}
+{% endschema %}

@@ -8,5 +8,33 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "color_palette": {
+      "surface": "#F4EEE2",
+      "on_surface": "#121A14",
+      "surface_2": "#E9E0CE",
+      "accent": "#0F5257",
+      "interactive": "#9E3F17",
+      "color1": "#17231C",
+      "color2": "#121A14",
+      "color3": "#060A07",
+      "color4": "#C9DB4A",
+      "color5": "#747A4B",
+      "color6": "#A3A06B",
+      "color7": "#B7285A",
+      "color8": "#F08AAE",
+      "color9": "#9E3F17",
+      "color10": "#7F300F",
+      "color11": "#E8895A",
+      "color12": "#F2A074",
+      "color13": "#0F5257",
+      "color14": "#D6E6E0",
+      "color15": "#6FC1BE"
+    },
+    "type_primary_font": "instrument_sans_n4",
+    "type_heading_font": "bricolage_grotesque_n6",
+    "border_radius_buttons": "pill",
+    "border_radius_cards": "rounded",
+    "border_radius_forms": "rounded"
+  }
 }

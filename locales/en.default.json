@@ -1,173 +1,361 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "title": "404",
+    "title_accessible": "404 — Page not found",
     "not_found": "Page not found.",
-    "back_to_shopping": "Back to shopping"
+    "back_to_shopping": "Explore the collection",
+    "suggestions_heading": "A different way forward.",
+    "recovery_body": "This page couldn’t be found. There’s still plenty to discover."
+  },
+  "general": {
+    "skip_to_content": "Skip to content",
+    "play_video": "Play video",
+    "video_player": "Video player",
+    "captions": "Captions",
+    "clear": "Clear",
+    "back": "Back",
+    "close": "Close",
+    "dismiss": "Dismiss",
+    "drawer": "Drawer",
+    "placeholder_image": "Placeholder image",
+    "account": "Account",
+    "search": "Search",
+    "pagination": {
+      "label": "Pagination",
+      "previous_page": "Previous page",
+      "next_page": "Next page",
+      "page": "Page {{ number }}",
+      "current_page": "Page {{ number }}, current page"
+    },
+    "meta": {
+      "tagged": "tagged \"{{ tags }}\"",
+      "page": "Page {{ number }}"
+    }
+  },
+  "accessibility": {
+    "results_updated": "Results updated",
+    "variant_updated": "Selection updated",
+    "update_error": "An error occurred. Please try again."
   },
   "blog": {
-    "article_comments": "Comments",
-    "article_metadata_html": "{{ date }} by {{ author }}",
+    "articles_heading": "Articles",
+    "article_metadata_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time> · {{ author }}",
+    "article_metadata_no_author_html": "<time datetime=\"{{ datetime }}\">{{ date }}</time>",
     "comment_form_body": "Comment",
     "comment_form_email": "Email",
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_title": "Add a comment",
+    "comments_count": {
+      "one": "1 comment",
+      "other": "{{ count }} comments"
+    },
+    "no_articles": "No articles yet."
   },
   "cart": {
     "checkout": "Checkout",
     "title": "Cart",
-    "update": "Update",
-    "remove": "Remove",
+    "remove": "Remove: {{ title }}",
     "empty": "Your cart is empty.",
-    "continue": "Shop the kits",
-    "product": "Product",
-    "quantity": "Quantity",
-    "total": "Total",
-    "subtotal": "Subtotal",
-    "taxes_note": "Prices include GST. Shipping is calculated at checkout."
+    "empty_description": "Looks like you haven't added anything to your cart yet.",
+    "icon_label": {
+      "one": "Cart (1 item)",
+      "other": "Cart ({{ count }} items)"
+    },
+    "item_count": {
+      "one": "1 item in cart",
+      "other": "{{ count }} items in cart"
+    },
+    "item_removed": "Item removed from cart",
+    "updated": "Cart updated",
+    "note_label": "Order notes",
+    "note_placeholder": "Add special instructions for your order",
+    "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout",
+    "discount_list": "Applied discounts",
+    "discount_savings": "(-{{ amount }})",
+    "discount_code": "Discount code",
+    "discount_title": "Discount: {{ title }}",
+    "update_error": "Could not update cart. Please try again.",
+    "refresh_error": "Cart updated, but the display may be out of date. Refresh the page to see the latest cart.",
+    "continue_shopping": "Continue shopping",
+    "checkout_description": "Proceeds to secure checkout",
+    "discount_placeholder": "Enter code",
+    "discount_apply": "Apply",
+    "note_accordion_label": "Special instructions",
+    "total_label": "Estimated total",
+    "shipping_rule": "Shipping from $8.95, free over $150"
   },
-  "customers": {
-    "login": {
-      "email": "Email",
-      "password": "Password",
-      "submit": "Sign in",
-      "title": "Login"
-    }
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "submit": "Send message",
+    "success": "Thank you for reaching out. We'll be in touch soon."
   },
   "collections": {
-    "title": "Collections",
-    "eyebrow": "Shop",
-    "empty": "Nothing in this collection yet."
+    "all_collections": "All collections",
+    "browse_heading": "Browse collections",
+    "products_heading": "Products",
+    "placeholder_title": "Collection title",
+    "no_collections": "No collections found.",
+    "no_products": "No products found.",
+    "products_count": {
+      "one": "1 product",
+      "other": "{{ count }} products"
+    },
+    "filter": "Filter",
+    "filters": "Filters",
+    "active_filters": "Active filters",
+    "clear_all": "Clear all",
+    "remove_filter": "Remove {{ filter }}",
+    "show_results": "Show results",
+    "value_unavailable": "Unavailable",
+    "price_min": "Min price",
+    "price_max": "Max price",
+    "price_to": "to",
+    "sort_by": "Sort by",
+    "filtering": {
+      "show_more": "Show more"
+    },
+    "view_all": "View all"
+  },
+  "header": {
+    "menu": "Menu",
+    "mobile_navigation": "Mobile navigation",
+    "navigation": "Main navigation",
+    "show_submenu": "Show submenu for {{ title }}"
+  },
+  "footer": {
+    "prices": "All prices in AUD.",
+    "quick_links": "Quick links",
+    "policies": "Policies",
+    "tagline": "Keep the water moving.",
+    "body": "Fish food, water care and aquarium gear for keepers who like their tanks calm and alive."
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
     "card": "Gift card",
     "expired": "This gift card has expired",
     "expires_on": "Expires on {{ expires_on }}",
-    "use_at_checkout": "Use this gift card at checkout"
+    "use_at_checkout": "Use this gift card at checkout",
+    "a_gift_for_you": "A gift for you",
+    "available": "{{ amount }} available",
+    "a_little_something": "A little something for you",
+    "card_label": "{{ shop }} gift card",
+    "copy_code": "Copy code",
+    "copied": "Code copied",
+    "copy_error": "Couldn’t copy automatically. Copy the code manually.",
+    "disabled": "This gift card is no longer valid",
+    "start_shopping": "Start shopping"
   },
-  "hello_world": {
-    "title": "Hello, World!",
-    "intro": "The Skeleton theme is a minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.",
-    "description": "Themes shape the online store experience for merchants and their customers. Build fast, flexible themes at scale using Liquid, Shopify's theme templating language, along with HTML, CSS, JavaScript, and JSON.",
-    "key_concepts_title": "Key Concepts",
-    "key_concepts_body": "Shopify themes are a package of template files, building blocks, and supporting assets. Use these building blocks to create modular, customizable themes.",
-    "key_concepts_link": "Learn more about key concepts",
-    "liquid_title": "Liquid",
-    "liquid_body": "The Liquid templating language is the backbone of Shopify themes, and is used to load dynamic content on storefronts. Extend Liquid objects to store and present custom data using metafields.",
-    "liquid_link": "View the Liquid reference",
-    "best_practices_title": "Best Practices",
-    "best_practices_body": "To optimize your theme development experience, Shopify has established a set of best practices that you can refer to when developing your theme and setting up your toolchains and processes.",
-    "best_practices_link": "Follow best practices",
-    "liquid_tips_title": "Liquid tips",
-    "liquid_tips_refresh": "Show another tip",
-    "liquid_tips_1": "Prefer whitespace control with {%- -%} to keep rendered markup clean",
-    "liquid_tips_2": "Reach for the render tag instead of include so each snippet gets its own scope",
-    "liquid_tips_3": "Assign expensive lookups to a variable once and reuse it across the template"
+  "page": {
+    "content_heading": "Page content"
   },
   "password": {
     "title": "This shop is private",
-    "password": "Password",
-    "enter": "Enter"
+    "eyebrow": "Opening soon",
+    "launch_description": "Get an early look at what's next.",
+    "enter": "Enter",
+    "enter_with_password": "Enter with password",
+    "enter_store": "Enter store",
+    "show": "Show",
+    "hide": "Hide",
+    "error": "Incorrect password. Please try again.",
+    "field_label": "Password",
+    "placeholder": "Enter password",
+    "get_updates": "Get opening updates",
+    "updates_description": "Be the first to know when we open.",
+    "updates_submit": "Notify me",
+    "updates_success": "Thanks for subscribing."
+  },
+  "product": {
+    "details": "Product details",
+    "placeholder_title": "Product title",
+    "quantity": "Quantity",
+    "quantity_decrease": "Decrease quantity: {{ title }}",
+    "quantity_increase": "Increase quantity: {{ title }}",
+    "quantity_input": "Quantity for {{ title }}",
+    "add_to_cart": "Add to cart",
+    "added_to_cart": "Added to cart",
+    "sold_out": "Sold out",
+    "in_stock": "In stock",
+    "low_stock": "Low stock",
+    "sale": "Sale",
+    "description": "Description",
+    "recommendations_heading": "You may also like",
+    "view_image": "View image: {{ title }}",
+    "image_zoom": "Expanded product image"
+  },
+  "products": {
+    "price": {
+      "price": "Price",
+      "price_range_html": "{{ min }} – {{ max }}",
+      "price_range_label": "Price range",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "savings": "Save {{ amount }}",
+      "pack_value_html": "{{ size }} pack · {{ price }} per 100g",
+      "pack_value_from_html": "{{ sizes }} · from {{ price }} per 100g"
+    },
+    "quantity": {
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "input_label": "Quantity"
+    }
+  },
+  "filters": {
+    "active_count": {
+      "one": "1 active filter",
+      "other": "{{ count }} active filters"
+    }
+  },
+  "forms": {
+    "required": "required",
+    "form_errors_title": "Please fix the following errors:"
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search articles, pages, or products",
-    "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}",
-    "type_article": "Guide",
-    "type_page": "Page"
+    "label": "Search",
+    "placeholder": "Search",
+    "products_heading": "Products",
+    "results_heading": "Search results",
+    "view_all_results": "View all results",
+    "results_count_announcement": {
+      "one": "1 result available",
+      "other": "{{ count }} results available"
+    },
+    "no_results_announcement": "No results found for {{ terms }}",
+    "results_for": "{{ count }} results found for {{ terms }}",
+    "no_results": "No results found for {{ terms }}",
+    "live_results_announcement": {
+      "one": "{{ count }} result found for {{ terms }}",
+      "other": "{{ count }} results found for {{ terms }}"
+    },
+    "live_no_results_announcement": "No results found for {{ terms }}"
   },
-  "general": {
-    "pagination": "Pagination"
-  },
-  "header": {
-    "announcement": "Livestock and plants ship early in the week",
-    "menu": "Menu",
-    "primary_nav": "Primary",
-    "search": "Search",
-    "cart_count": {
-      "one": "Cart, {{ count }} item",
-      "other": "Cart, {{ count }} items"
-    }
-  },
-  "footer": {
-    "blurb": "Balanced freshwater ecosystems, boxed up and sent from Sydney.",
-    "email_label": "Email address",
-    "email_placeholder": "you@email.com",
-    "join": "Join",
-    "joined": "Thanks. You're on the list.",
-    "pricing_note": "Prices in AUD, incl. GST.",
-    "location": "Online only. Sydney, NSW."
-  },
-  "stock": {
-    "in": "In stock",
-    "low": "Low stock",
-    "out": "Sold out",
-    "pre": "Pre-order",
-    "only_left": {
-      "one": "Only {{ count }} left",
-      "other": "Only {{ count }} left"
-    }
-  },
-  "products": {
-    "sale": "Sale",
-    "from_price": "From {{ price }}",
-    "variant": "Option",
-    "quantity": "Quantity",
-    "decrease": "Decrease",
-    "increase": "Increase",
-    "add_to_cart": "Add to cart",
-    "shipping_title": "Ships early in the week",
-    "shipping_body": "We dispatch livestock and plants Monday to Wednesday, so nothing sits in a depot over a weekend."
+  "localization": {
+    "form_label": "Region and language",
+    "language": "Language",
+    "country_region_currency": "Country/region and currency",
+    "update_language": "Update"
   },
   "home": {
+    "start": {
+      "eyebrow": "Your first tank",
+      "heading": "New to fishkeeping? Start here",
+      "body": "Two easy places to begin, picked for the fish you keep. Check the label against your own stock before you buy.",
+      "community_label": "Community tanks",
+      "community_note": "Floating flakes that slowly sink, so fish at every level of a mixed community tank get a turn. The 20g tub is an easy first buy.",
+      "cichlid_label": "Larger South American cichlids",
+      "cichlid_note": "Floating sticks made for larger omnivorous cichlids, like many South American species. Not a match for every cichlid, so check yours first.",
+      "view_product": "View product"
+    },
     "hero": {
-      "eyebrow": "Freshwater ecosystems, Sydney",
-      "title_html": "Still water that <em>looks after itself.</em>",
-      "lead": "Complete planted-tank kits, built like a billabong: balanced, quiet and hard to get wrong.",
-      "cta": "Shop the kits",
-      "cta_secondary": "How a kit works",
-      "spec_1_value": "20 L",
-      "spec_1_label": "Nano kit volume",
-      "spec_2_value": "6.8",
-      "spec_2_label": "Target pH",
-      "spec_3_value": "24 C",
-      "spec_3_label": "Steady temperature"
+      "title": "Bring a little river home",
+      "title_lead": "Bring a little",
+      "title_accent": "river home",
+      "eyebrow": "Freshwater aquarium supplies",
+      "spec_1_label": "Free shipping over",
+      "spec_1_value": "$150",
+      "spec_2_label": "Dispatched from",
+      "spec_2_value": "South Australia",
+      "spec_3_label": "Prices in",
+      "spec_3_value": "AUD",
+      "subtitle": "Food, water care and quiet gear for healthy freshwater tanks, from first-time keepers to cichlid setups and backyard koi ponds.",
+      "cta_primary": "New here? Start with food",
+      "cta_secondary": "Shop water care"
     },
-    "kits": {
-      "eyebrow": "Start here",
-      "title": "Two kits, everything in the box",
-      "lead": "Tank, filter, heater, substrate, hardscape and a matched plant set, packed so a beginner can build it in an afternoon."
+    "species": {
+      "eyebrow": "Shop by species",
+      "heading": "Feed them the way the wild does",
+      "body": "Every fish eats differently. Start with what is swimming in your tank and we will take you to the right shelf.",
+      "cichlids": "Cichlids",
+      "cichlids_note": "Colour-enhancing pellets, sinking and floating",
+      "discus": "Discus",
+      "discus_note": "High-protein granules for finicky eaters",
+      "livebearers": "Guppies and livebearers",
+      "livebearers_note": "Buoyant granules sized for small mouths",
+      "koi": "Koi and pond fish",
+      "koi_note": "Floating diets for warmer water",
+      "betta": "Betta",
+      "betta_note": "Small pellets sized for bettas",
+      "goldfish": "Goldfish",
+      "goldfish_note": "Wheat-germ pellets and flakes for everyday feeding"
     },
-    "features": {
-      "plants_title": "Matched plants",
-      "plants_body": "Species chosen to share the same light and water.",
-      "heat_title": "Steady heat",
-      "heat_body": "A heater sized to the tank, with a thermometer.",
-      "cycle_title": "Cycle guidance",
-      "cycle_body": "Test kit and a week-by-week guide to a settled tank.",
-      "shipping_title": "Packed to travel",
-      "shipping_body": "Dispatched early in the week, never over a weekend."
+    "featured": {
+      "eyebrow": "Fish food",
+      "heading": "Pantry staples",
+      "body": "The foods and essentials keepers come back for."
     },
-    "care": {
-      "eyebrow": "Care ranges",
-      "title": "Know the water",
-      "lead": "Every species page lists the range it is happiest in.",
-      "callout_title": "Cycle first",
-      "callout_body": "Run the filter for three weeks before adding livestock.",
-      "faq_1_q": "How long until I can add livestock?",
-      "faq_1_a": "Three to four weeks for the filter to mature.",
-      "faq_2_q": "Can I add fish later?",
-      "faq_2_a": "Yes, slowly, once ammonia and nitrite read zero.",
-      "faq_3_q": "When do orders ship?",
-      "faq_3_a": "We dispatch Monday to Wednesday so livestock and plants are never stuck over a weekend."
+    "calm": {
+      "eyebrow": "Equipment",
+      "heading": "Quiet water, healthy fish",
+      "body": "Good fishkeeping is mostly invisible: steady air, clear water, a filter you forget is running. The gear here is chosen to disappear into the tank and let the life inside it take the stage.",
+      "cta": "Shop equipment"
     },
-    "match": {
-      "eyebrow": "Not sure which kit?",
-      "title": "Tell us your space and we will match it.",
-      "cta": "Get a recommendation"
+    "notes": {
+      "eyebrow": "Water care",
+      "heading": "Keeper’s notes",
+      "tip_1_title": "Test before you guess",
+      "tip_1_body": "Most problems show up in the water before they show up in your fish. A quick weekly test tells you what is really going on.",
+      "tip_2_title": "Feed less, more often",
+      "tip_2_body": "Offer only what your fish finish in a couple of minutes. Leftover food is the fastest route to cloudy water.",
+      "tip_3_title": "Change a little, often",
+      "tip_3_body": "Small, regular partial water changes keep conditions steady, and steady is what fish love most.",
+      "cta": "Shop water care"
+    },
+    "trust": {
+      "owned": "Australian owned and operated",
+      "freshwater": "Freshwater fishkeeping only",
+      "dispatched": "Dispatched from South Australia",
+      "owned_note": "All prices are in Australian dollars.",
+      "freshwater_note": "Everything is chosen for freshwater tanks and ponds.",
+      "dispatched_note": "Shipping from $8.95 · Free over $150."
+    },
+    "categories": {
+      "eyebrow": "Shop by need",
+      "heading": "Everything else the tank needs",
+      "body": "Start with the water, then build the gear around it.",
+      "food": "Fish food",
+      "food_note": "Flakes, pellets, wafers and granules",
+      "water": "Water care",
+      "water_note": "Conditioners, test kits and treatments",
+      "health": "Fish health",
+      "health_note": "Support for common freshwater ailments",
+      "filters": "Filters and media",
+      "filters_note": "Sponge, wool and carbon for clear water",
+      "heating": "Temp control",
+      "heating_note": "Heaters and thermometers for steady temperatures",
+      "gear": "Equipment and accessories",
+      "gear_note": "Airstones, nets, gravel cleaners and more"
+    },
+    "newsletter": {
+      "eyebrow": "Newsletter",
+      "heading": "Still Water",
+      "body": "Calm, practical fishkeeping notes from Willow Current Aquatics, delivered to your inbox.",
+      "email_label": "Email address",
+      "email_placeholder": "you@example.com",
+      "submit": "Subscribe",
+      "success": "Thanks for subscribing. You are on the list.",
+      "error": "That email address did not look right. Please check it and try again."
+    }
+  },
+  "announcement": {
+    "shipping": "Shipping from $8.95 · Free over $150 · Dispatched from South Australia"
+  },
+  "shopify_library": {
+    "review_stars": {
+      "rating": "Rated {{ rating }} out of 5 stars"
     }
   }
 }

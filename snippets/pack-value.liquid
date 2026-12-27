@@ -1,0 +1,59 @@
+{% doc %}
+  Shows pack weight and price per 100g for flake foods, read from weight-named variants (e.g. 60g, 215gm, 5kg).
+  Pass a variant for the product page; omit it on cards to list sizes and the lowest price per 100g.
+
+  @param {product} product - The product. @required
+  @param {variant} [variant] - Selected variant; when set, only that pack is shown.
+  @param {string} [class] - Classes for the wrapper.
+{% enddoc %}
+
+{%- liquid
+  assign sizes = ''
+  assign size_count = 0
+  assign best_per_100 = -1
+  assign best_size = ''
+
+  if product.handle contains 'flake'
+    for v in product.variants
+      if variant != blank and v.id != variant.id
+        continue
+      endif
+      assign raw = v.title | downcase | remove: ' '
+      assign grams = 0
+      if raw contains 'kg'
+        assign num = raw | remove: 'kg'
+        assign multiplier = 1000.0
+      else
+        assign num = raw | remove: 'gm' | remove: 'g'
+        assign multiplier = 1.0
+      endif
+      assign num_check = num | plus: 0 | append: ''
+      if num_check == num and num != '0'
+        assign grams = num | times: multiplier
+      endif
+      if grams > 0
+        assign per_100 = v.price | times: 100 | divided_by: grams | round
+        if best_per_100 < 0 or per_100 < best_per_100
+          assign best_per_100 = per_100
+          assign best_size = v.title
+        endif
+        if size_count > 0
+          assign sizes = sizes | append: ', '
+        endif
+        assign sizes = sizes | append: v.title
+        assign size_count = size_count | plus: 1
+      endif
+    endfor
+  endif
+-%}
+
+{%- if best_per_100 >= 0 -%}
+  <p class="font-mono text-xs text-on-surface-secondary{% if class != blank %} {{ class }}{% endif %}">
+    {%- capture price_label %}<bdi>{{ best_per_100 | money }}</bdi>{% endcapture -%}
+    {%- if size_count > 1 -%}
+      {{ 'products.price.pack_value_from_html' | t: sizes: sizes, price: price_label }}
+    {%- else -%}
+      {{ 'products.price.pack_value_html' | t: size: best_size, price: price_label }}
+    {%- endif -%}
+  </p>
+{%- endif -%}

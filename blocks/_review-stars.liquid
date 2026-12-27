@@ -1,0 +1,56 @@
+{% doc %}
+  Star rating display. Renders five stars filled to `rating` (supports halves) with an
+  accessible label, plus an optional review count. Display-only (not an input).
+
+  @param {number} rating - Rating from 0 to 5 (e.g. 4.5). @required
+  @param {number} [count] - Number of reviews to show beside the stars.
+  @param {string} [class] - Additional CSS classes appended to the root element.
+  @param {string} [attributes] - Additional HTML attributes passed through to the root element.
+
+  @category content
+  @renders div
+
+  @example
+  {% block '_review-stars', rating: 4.5, count: 128 %}{% endblock %}
+{% enddoc %}
+
+{%- liquid
+  assign rating = rating | default: 0 | times: 1.0
+  assign rating_rounded = rating | times: 2 | round | divided_by: 2.0
+  assign aria = 'shopify_library.review_stars.rating' | t: rating: rating_rounded
+-%}
+
+<div class="inline-flex items-center gap-1.5{% if class %} {{ class }}{% endif %}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="inline-flex items-center" role="img" aria-label="{{ aria | escape }}">
+    {%- for i in (1..5) -%}
+      {%- liquid
+        assign fill = 0
+        assign threshold = i | minus: 1
+        if rating_rounded >= i
+          assign fill = 100
+        elsif rating_rounded > threshold
+          assign fill = 50
+        endif
+        assign grad_id = 'star-' | append: block.id | append: '-' | append: i
+      -%}
+      <svg class="size-4 shrink-0" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="{{ grad_id }}">
+            <stop offset="{{ fill }}%" stop-color="currentColor"></stop>
+            <stop offset="{{ fill }}%" stop-color="transparent"></stop>
+          </linearGradient>
+        </defs>
+        <path fill="url(#{{ grad_id }})" stroke="currentColor" stroke-width="1" d="M10 1.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L10 15l-5.3 2.8 1-5.8L1.5 7.7l5.9-.9z"></path>
+      </svg>
+    {%- endfor -%}
+  </div>
+  {%- if count != blank -%}
+    <span class="text-sm text-on-surface-secondary">({{ count }})</span>
+  {%- endif -%}
+</div>
+
+{% schema %}
+  {
+    "name": "t:shopify_library.blocks._review_stars"
+  }
+{% endschema %}

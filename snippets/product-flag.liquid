@@ -1,0 +1,15 @@
+{% doc %}
+  Mallow "Sale" flag for a product card's arch image. Renders nothing unless the
+  compare-at price is above the price. Hidden from assistive tech because the price
+  block already announces the sale price. Render inside a positioned media wrapper.
+
+  @param {variant} variant - The variant whose price the card shows. @required
+
+  @example
+  {% render 'product-flag', variant: card_variant %}
+{% enddoc %}
+
+{%- if variant.compare_at_price > variant.price -%}
+  {%- comment -%} Symmetric centering pair, so the physical translate needs no RTL direction change beyond its mirror. {%- endcomment -%}
+  <span class="absolute start-1/2 top-[18%] z-1 inline-flex h-6 -translate-x-1/2 items-center rounded-sm bg-mallow px-2 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-on-mallow rtl:translate-x-1/2" aria-hidden="true">{{ 'product.sale' | t }}</span>
+{%- endif -%}
